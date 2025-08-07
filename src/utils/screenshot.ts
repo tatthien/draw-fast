@@ -1,7 +1,5 @@
 import { type } from 'os'
 
-const fileReader = new FileReader()
-
 let _canvas: HTMLCanvasElement | null = null
 let _ctx: CanvasRenderingContext2D | null = null
 
@@ -19,6 +17,7 @@ async function fastGetSvgAsString(svg: SVGElement) {
 			if (!src.startsWith('data:')) {
 				const blob = await (await fetch(src)).blob()
 				const base64 = await new Promise<string>((resolve, reject) => {
+					const fileReader = new FileReader()
 					fileReader.onload = () => resolve(fileReader.result as string)
 					fileReader.onerror = () => reject(fileReader.error)
 					fileReader.readAsDataURL(blob)
